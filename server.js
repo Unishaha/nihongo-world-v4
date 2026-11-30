@@ -2,7 +2,6 @@ import express from "express";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import dotenv from "dotenv";
-import OpenAI from "openai";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
@@ -50,8 +49,9 @@ Keep answers concise, friendly, accurate, and age-appropriate. Do not claim to h
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
-    aiConfigured: Boolean(process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY !== "add_private_key_here"),
-    model: process.env.OPENAI_MODEL || "gpt-5.5"
+    aiConfigured: Boolean(process.env.GEMINI_API_KEY),
+    provider: "Gemini",
+    model: process.env.GEMINI_MODEL || "gemini-2.5-flash"
   });
 });
 
@@ -124,7 +124,7 @@ app.post("/api/tutor", tutorLimiter, async (req, res) => {
     return res.status(400).json({ error: "Please enter a message between 1 and 1,800 characters." });
   }
 
-  if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === "add_private_key_here") {
+  if (!process.env.GEMINI_API_KEY) {
     const basics = {
       "こんにちは": "こんにちは！ (konnichiwa) को अर्थ नमस्कार / शुभ दिउँसो हो। यसलाई दिउँसोको सामान्य अभिवादनका रूपमा प्रयोग गरिन्छ। अब तपाईंको पालो: おはようございます को अर्थ के हो?",
       "ありがとう": "ありがとう (arigatou) को अर्थ धन्यवाद हो। अझ विनम्र रूपमा ありがとうございます (arigatou gozaimasu) भन्न सकिन्छ।",
@@ -146,15 +146,32 @@ app.post("/api/tutor", tutorLimiter, async (req, res) => {
       typeof item.content === "string" && item.content.length <= 1800
     ).map(item => ({ role: item.role, content: item.content }));
 
-    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL || "gpt-5.5",
-      instructions: `${instructions}\nCurrent learner level: ${level}.`,
-      input: [...safeHistory, { role: "user", content: message }],
-      max_output_tokens: 550
+    // Keep the Gemini key on the server; never expose it to browser JavaScript.
+    const contents = [...safeHistory, { role: "user", content: message }].map(item => ({
+      role: item.role === "assistant" ? "model" : "user",
+      parts: [{ text: item.content }]
+    }));
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": process.env.GEMINI_API_KEY
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: `${instructions}\nCurrent learner level: ${level}.` }] },
+        contents,
+        generationConfig: { maxOutputTokens: 550, temperature: 0.7 }
+      }),
+      signal: AbortSignal.timeout(45000)
     });
-
-    res.json({ reply: response.output_text || "もう一度言ってください。 कृपया फेरि भन्नुहोस्।" });
+    const data = await response.json();
+    if (!response.ok) {
+      console.error("Gemini API error:", data?.error?.message || response.statusText);
+      throw new Error(`Gemini request failed (${response.status})`);
+    }
+    const reply = data?.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("").trim();
+    res.json({ reply: reply || "もう一度言ってください。 कृपया फेरि भन्नुहोस्。" });
   } catch (error) {
     console.error("Tutor API error:", error?.message || error);
     res.status(500).json({ error: "Hana could not reply right now. Check the server configuration and try again." });

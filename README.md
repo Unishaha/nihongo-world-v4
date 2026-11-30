@@ -4,8 +4,8 @@ A responsive Japanese-learning web application with Nepali explanations, beginne
 
 ## Important: what is and isn't automatic
 - The site UI and learning tools work locally without an AI key.
-- The real AI tutor needs an OpenAI API key configured privately on the server.
-- A ChatGPT subscription does not include API usage; API usage may be billed separately.
+- The real AI tutor needs an Gemini API key configured privately on the server.
+- A ChatGPT subscription does not include Gemini API usage. Google AI Studio usage is subject to Google’s current quotas and billing terms.
 - Ask a parent or guardian to manage the API account, billing and deployment. Never share the key with anyone or paste it into browser files.
 - Browser speech uses the device's built-in Japanese speech voices. Microphone transcription is browser-dependent and works best in current Chrome/Edge on localhost or HTTPS.
 - Progress is saved in this browser using localStorage. User accounts and cloud sync are not included.
@@ -18,8 +18,8 @@ A responsive Japanese-learning web application with Nepali explanations, beginne
 5. Copy `.env.example` and rename the copy to `.env`.
 6. A parent/guardian should add the private API key in `.env`:
    ```
-   OPENAI_API_KEY=private_key_here
-   OPENAI_MODEL=gpt-5.5
+   GEMINI_API_KEY=private_key_here
+   GEMINI_MODEL=gemini-2.5-flash
    PORT=3000
    ```
 7. Run `npm start`.
@@ -37,7 +37,7 @@ A responsive Japanese-learning web application with Nepali explanations, beginne
 - Rate-limited tutor API endpoint and security headers
 
 ## Deploy
-This project needs a Node.js host because the AI key must remain server-side. Do not use a static-only host such as GitHub Pages for the AI-connected version. Deploy the full folder to a Node.js hosting provider and set `OPENAI_API_KEY`, `OPENAI_MODEL` and `PORT` as private environment variables in the host dashboard. Do not upload `.env`.
+This project needs a Node.js host because the AI key must remain server-side. Do not use a static-only host such as GitHub Pages for the AI-connected version. Deploy the full folder to a Node.js hosting provider and set `GEMINI_API_KEY`, `GEMINI_MODEL` and `PORT` as private environment variables in the host dashboard. Do not upload `.env`.
 
 ## Files
 - `index.html` — page structure
@@ -79,3 +79,10 @@ The JMdict source provides Japanese headwords, kana readings, and English glosse
 ## Tutor availability
 
 Hana includes a small offline practice mode for basic phrases when no AI provider key is configured. Full generative AI tutoring still requires a private server-side API key and may incur provider charges. Never place a secret key in browser JavaScript or commit it to GitHub. A parent or guardian should handle any account, billing, and secret-key configuration.
+
+## Gemini AI connection (V5.1)
+- Hana now sends chat requests to Google Gemini from the server using the private `GEMINI_API_KEY` environment variable.
+- The API key must never be placed in `app.js`, `index.html`, or any public GitHub file.
+- Default model: `gemini-2.5-flash`; it can be changed with the private `GEMINI_MODEL` environment variable if supported by the account.
+- The tutor sends the recent chat history to Gemini so Hana can follow the current conversation. This is session context, not permanent account memory.
+- Google API quotas, availability and possible charges depend on the Google account/project. Ask a parent or guardian to manage the account and billing.
