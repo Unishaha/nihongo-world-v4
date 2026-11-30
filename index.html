@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <meta name="description" content="Nihongo World — learn Japanese with Nepali explanations, lessons, voice practice and an AI tutor.">
+  <title>Nihongo World — Learn Japanese</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">日</span><span><b>Nihongo</b><small>WORLD</small></span></a>
+    <div class="side-label">LEARN</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="home"><span>⌂</span> Overview</button>
+      <button class="nav-btn" data-page="lessons"><span>学</span> Lessons</button>
+      <button class="nav-btn" data-page="tutor"><span>✧</span> AI Tutor <i class="live-dot"></i></button>
+      <button class="nav-btn" data-page="practice"><span>▤</span> Flashcards</button>
+      <button class="nav-btn" data-page="dictionary"><span>辞</span> Word bank</button>
+      <button class="nav-btn" data-page="jlpt"><span>級</span> JLPT paths</button>
+      <button class="nav-btn" data-page="writing"><span>書</span> Writing dojo</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-hana"><div class="hana-face">ハ</div><div><b>Hana is here!</b><small>Practice a little every day.</small></div></div>
+      <div class="sidebar-foot">Made for your Japanese journey ✦</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div class="crumb">YOUR LEARNING SPACE <span>/</span> <b id="pageCrumb">Overview</b></div>
+      <div class="top-actions"><span class="streak-pill">🔥 <b id="topStreak">0</b> day streak</span><span class="xp-pill">✦ <b id="topXP">0</b> XP</span><div class="avatar">学</div></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="welcome-row">
+        <div><div class="eyebrow">こんにちは • KONNICHIWA</div><h1>Your Japanese journey<br><span>starts here.</span></h1><p class="subtext">Learn Japanese step by step, with friendly Nepali explanations.</p><div class="welcome-actions"><button class="btn primary" data-go="lessons">Continue learning <span>→</span></button><button class="btn ghost" data-go="tutor">Talk to Hana ✧</button></div></div>
+        <div class="hero-art"><div class="moon"></div><div class="sakura sakura-a">✿</div><div class="sakura sakura-b">✿</div><div class="torii"><i></i><b></b><em></em></div><div class="hero-kanji">日本語</div><div class="hero-caption">Small steps. Big progress.</div></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">✦</span><small>TOTAL EXPERIENCE</small><b id="homeXP">0 <i>XP</i></b><div class="stat-note">Every practice counts</div></article>
+        <article class="stat-card"><span class="stat-icon orange">🔥</span><small>DAY STREAK</small><b id="homeStreak">0 <i>days</i></b><div class="stat-note">Keep your rhythm going</div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><small>LESSONS FINISHED</small><b id="homeLessons">0</b><div class="stat-note">Your learning milestones</div></article>
+        <article class="stat-card"><span class="stat-icon pink">語</span><small>WORDS PRACTISED</small><b id="homeWords">0</b><div class="stat-note">Grow your vocabulary</div></article>
+      </div>
+      <div class="home-grid">
+        <section class="panel continue-panel"><div class="panel-head"><div><div class="eyebrow">YOUR NEXT STEP</div><h2>Learning path</h2></div><button class="text-btn" data-go="lessons">All lessons →</button></div><div id="nextLesson" class="next-lesson"></div></section>
+        <section class="panel goal-panel"><div class="panel-head"><div><div class="eyebrow">DAILY ROUTINE</div><h2>Today's progress</h2></div><span class="goal-chip">10 min goal</span></div><div class="goal-ring" id="goalRing"><div><b id="todayMinutes">0</b><small>/ 10 min</small></div></div><p class="muted center">A little practice every day adds up.</p><button class="btn secondary full" data-go="practice">Practice vocabulary</button></section>
+      </div>
+      <section class="panel quick-panel"><div class="panel-head"><div><div class="eyebrow">EXPLORE NIHONGO WORLD</div><h2>Choose your adventure</h2></div></div><div class="quick-grid"><button data-go="tutor"><span>✧</span><b>AI conversation</b><small>Chat with Hana</small></button><button data-go="jlpt"><span>級</span><b>JLPT roadmap</b><small>N5 to N1</small></button><button data-go="writing"><span>書</span><b>Writing dojo</b><small>Draw Japanese scripts</small></button><button data-go="dictionary"><span>辞</span><b>Word bank</b><small>Find new words</small></button></div></section>
+    </section>
+
+    <section class="page" id="page-lessons">
+      <div class="page-heading"><div class="eyebrow">LESSON LIBRARY</div><h1>Build your foundation.</h1><p>Start with the basics and move forward at your own pace.</p></div>
+      <div class="filter-row"><div class="tabs" id="lessonFilters"><button class="selected" data-filter="all">All lessons</button><button data-filter="beginner">Beginner</button><button data-filter="grammar">Grammar</button><button data-filter="vocabulary">Vocabulary</button></div><span class="muted" id="lessonCount"></span></div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <section class="page" id="page-lesson">
+      <button class="back-btn" data-go="lessons">← Back to lessons</button>
+      <div class="lesson-workspace"><div class="lesson-main panel"><div class="eyebrow" id="lessonEyebrow">LESSON 01</div><h1 id="lessonTitle">Greetings</h1><p id="lessonIntro" class="muted"></p><div id="lessonCards" class="study-cards"></div><div class="lesson-footer"><span id="lessonStep">Step 1</span><button class="btn primary" id="startQuiz">Start mini quiz →</button></div><div id="quizBox" class="quiz-box hidden"></div></div><aside class="panel lesson-aside"><div class="aside-mark">学</div><h3>Learning tip</h3><p>उच्चारण सुन्नुहोस्, आफैँ दोहोर्‍याउनुहोस् र दैनिक थोरै अभ्यास गर्नुहोस्।</p><div class="aside-rule"></div><b>Lesson reward</b><div class="reward">✦ +20 XP</div></aside></div>
+    </section>
+
+    <section class="page" id="page-tutor">
+      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL LANGUAGE PARTNER</div><h1>Talk with Hana.</h1><p>Ask questions, practise a conversation, or get your Japanese corrected in Nepali.</p></div>
+      <div class="tutor-layout">
+        <section class="panel tutor-chat">
+          <div class="chat-top"><div class="hana-avatar"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div></div><div><b>Hana · AI Japanese tutor</b><small><span class="live-dot"></span> <span id="aiStatus">Checking connection…</span></small></div><span class="level-select-wrap">Level <select id="tutorLevel"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></span></div>
+          <div class="chat-messages" id="chatMessages"><div class="bubble bot"><b>ハナ</b><p>こんにちは！ म हाना हुँ। आज के सिक्न चाहनुहुन्छ? म तपाईंलाई जापानी भाषा नेपालीमा बुझाउन सक्छु।</p><small>Try: “Explain は and が” or “Let's practise ordering food.”</small></div></div>
+          <div class="suggestions"><button data-prompt="Teach me five useful Japanese greetings.">Greetings</button><button data-prompt="Explain the difference between は and が with simple examples.">は vs が</button><button data-prompt="Let's role-play ordering food at a Japanese restaurant.">Food role-play</button><button data-prompt="Correct this Japanese sentence: 私は学生です">Correct my sentence</button></div>
+          <div class="chat-compose"><button class="icon-btn" id="micBtn" title="Speak in Japanese">🎙</button><input id="chatInput" maxlength="1800" placeholder="Ask Hana anything about Japanese…"><button class="send-btn" id="sendBtn" aria-label="Send message">➤</button></div>
+          <div class="chat-foot"><label><input type="checkbox" id="autoSpeak" checked> Read Hana's replies aloud</label><button id="clearChat" class="text-btn">Clear chat</button></div>
+        </section>
+        <aside class="tutor-side"><div class="panel hana-card"><div class="hana-scene"><div class="halo"></div><div class="hana-big">ハ</div><span class="spark sp1">✦</span><span class="spark sp2">✿</span></div><h2>Let's learn together!</h2><p>ゆっくりで大丈夫。 One step at a time.</p><div class="voice-note">🔊 Browser Japanese voice is used for speaking practice.</div></div><div class="panel tutor-tips"><b>Things Hana can help with</b><ul><li>Japanese grammar in Nepali</li><li>Vocabulary and pronunciation</li><li>Everyday conversation role-play</li><li>JLPT level explanations</li><li>Sentence correction</li></ul></div></aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-practice">
+      <div class="page-heading"><div class="eyebrow">REMEMBER WHAT YOU LEARN</div><h1>Flashcard practice.</h1><p>Recall the Japanese word, flip the card, and review it aloud.</p></div>
+      <div class="flash-wrap"><div class="flash-meta"><span id="flashPosition">CARD 1</span><span id="flashCount">0 words</span></div><button class="flash-card" id="flashCard"><span class="flash-label">JAPANESE</span><b id="flashFront">こんにちは</b><small id="flashHint">Tap to reveal meaning</small><div id="flashBack" class="flash-back hidden"><b>konnichiwa</b><span>नमस्कार / शुभ दिउँसो</span></div></button><div class="flash-actions"><button class="btn ghost" id="flashAgain">↻ Need practice</button><button class="btn secondary" id="flashSpeak">🔊 Listen</button><button class="btn primary" id="flashKnown">I knew it ✓</button></div><div class="muted center" id="flashFeedback">Take your time — no rush.</div></div>
+    </section>
+
+    <section class="page" id="page-dictionary">
+      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL WORD COLLECTION</div><h1>Word bank.</h1><p>Search Japanese words, romaji readings and Nepali meanings.</p></div>
+      <div class="search-wrap"><span>⌕</span><input id="wordSearch" placeholder="Search Japanese, romaji or Nepali…"><span id="wordTotal" class="muted"></span></div>
+      <div class="word-table-wrap panel"><table><thead><tr><th>JAPANESE</th><th>ROMAJI</th><th>NEPALI MEANING</th><th></th></tr></thead><tbody id="wordRows"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-jlpt">
+      <div class="page-heading"><div class="eyebrow">JAPANESE LANGUAGE PROFICIENCY TEST</div><h1>Your JLPT roadmap.</h1><p>Five levels, from your first Japanese words to advanced reading and listening.</p></div>
+      <div class="jlpt-banner panel"><div><span class="eyebrow">GO AT YOUR OWN PACE</span><h2>Start small. Keep moving.</h2><p>यी path हरूले तपाईंलाई के सिक्ने भन्ने योजना दिन्छन्। N5 बाट सुरु गर्नु राम्रो हुन्छ।</p></div><div class="jlpt-stamp">日本語<br><small>LEVEL UP</small></div></div>
+      <div id="jlptGrid" class="jlpt-grid"></div>
+    </section>
+
+    <section class="page" id="page-writing">
+      <div class="page-heading"><div class="eyebrow">書いてみよう • TRY WRITING</div><h1>Writing dojo.</h1><p>Use your mouse or finger to practise Japanese characters on the board.</p></div>
+      <div class="writing-layout"><section class="panel writing-panel"><div class="writing-controls"><label>Script<select id="scriptSelect"><option value="hiragana">Hiragana</option><option value="katakana">Katakana</option><option value="kanji">Starter kanji</option></select></label><label>Character<select id="characterSelect"></select></label></div><div class="writing-sample"><small>CHARACTER TO PRACTISE</small><b id="sampleCharacter">あ</b><span id="sampleReading">a · vowel</span></div><canvas id="writingCanvas" width="700" height="390"></canvas><div class="writing-buttons"><button class="btn ghost" id="clearBoard">Clear</button><button class="btn ghost" id="undoStroke">Undo stroke</button><button class="btn secondary" id="hearCharacter">🔊 Hear it</button><button class="btn primary" id="savePractice">I practised · +5 XP</button></div><p id="writingMessage" class="muted"></p></section><aside class="panel writing-help"><div class="help-symbol">筆</div><h2>Practice tips</h2><p>लेख्दा अक्षरको आकार र stroke order मा ध्यान दिनुहोस्। नमुना हेरेर आफैँ लेख्ने प्रयास गर्नुहोस्।</p><ul><li>सफा रेखा बनाउनुहोस्।</li><li>माथिबाट तलतिर लेख्ने अभ्यास गर्नुहोस्।</li><li>प्रत्येक अक्षर ५ पटक दोहोर्‍याउनुहोस्।</li></ul><div class="writing-stat"><span>Practice sessions</span><b id="writingSessions">0</b></div></aside></div>
+    </section>
+
+    <footer class="footer">Nihongo World · 日本語を楽しもう · Learn a little every day ✦</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
