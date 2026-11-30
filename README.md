@@ -1,4 +1,4 @@
-# Nihongo World V4 🇯🇵
+# Nihongo World V5 🇯🇵
 
 A responsive Japanese-learning web application with Nepali explanations, beginner lessons, quizzes, vocabulary search, flashcards, JLPT topic paths, a writing practice canvas, browser speech input/output, and a secure server-side AI tutor.
 
@@ -46,3 +46,36 @@ This project needs a Node.js host because the AI key must remain server-side. Do
 - `server.js` — secure AI tutor endpoint
 - `package.json` — dependencies and commands
 - `.env.example` — private configuration template
+
+
+## V5 vocabulary library
+The Word Universe contains a curated, expandable starter collection grouped by JLPT N5–N1 and topic, with Japanese, romaji, English glosses, and Nepali meanings. It is not an exhaustive dictionary of every Japanese word.
+
+
+## What's new in V5
+- Word Universe: 200 curated entries with Japanese, romaji, English glosses, Nepali meanings, JLPT level, and topic.
+- Search across Japanese, romaji, English, Nepali, level, and topic.
+- Filter the word list by JLPT N5, N4, N3, N2, N1 and topic.
+- Existing V4 learning progress is read as a migration fallback when the V5 progress key is not present.
+- Existing lessons, flashcards, JLPT paths, writing practice, speech input/output, and Hana server integration are retained.
+
+The vocabulary is a curated, expandable learning collection, not an exhaustive dictionary of every Japanese word. Word meanings can vary with context.
+
+## Word Universe: large dictionary imports
+- Dictionary accepts JSON and CSV vocabulary packs, deduplicates by Japanese headword, supports up to 100,000 imported entries, and stores imports in the current browser's local storage.
+- The dictionary uses 100-row pages so large lists remain responsive.
+- `dictionary/import-format.json` is a sample import.
+- `tools/convert_jmdict.py` converts an EDRDG JMdict XML or `.gz` file into an importable JSON pack with Japanese headwords, kana readings, and English glosses. It intentionally leaves romaji, Nepali meanings and JLPT classification unfilled rather than inventing them.
+- JMdict attribution and licence requirements are documented in `dictionary/README.md`. JMdict-derived redistributed data must follow EDRDG's CC BY-SA 4.0 conditions and monthly update requirement.
+
+## Automatic 12,000-entry dictionary
+
+The Word Universe page now requests up to 12,000 real entries from the JMdict English dictionary automatically through `/api/dictionary`. No JSON/CSV import, Python installation, or manual conversion is required. The server downloads the source on first use and caches the parsed entries in memory for that running server process. The website needs an internet connection to retrieve this dictionary. If the EDRDG source cannot be reached, the existing built-in starter vocabulary remains available and the page displays an availability message.
+
+The JMdict source provides Japanese headwords, kana readings, and English glosses. It does not provide Nepali translations or official JLPT level labels for every entry, so those fields are intentionally left blank/Unclassified rather than guessed. The reading column displays kana when romaji is not available.
+
+**Dictionary attribution:** JMdict, Electronic Dictionary Research and Development Group (EDRDG), https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project. The dictionary files are distributed under the Creative Commons Attribution-ShareAlike 4.0 International licence: https://creativecommons.org/licenses/by-sa/4.0/. This project is not endorsed by EDRDG. The dictionary data is served from the official EDRDG download host at runtime.
+
+## Tutor availability
+
+Hana includes a small offline practice mode for basic phrases when no AI provider key is configured. Full generative AI tutoring still requires a private server-side API key and may incur provider charges. Never place a secret key in browser JavaScript or commit it to GitHub. A parent or guardian should handle any account, billing, and secret-key configuration.

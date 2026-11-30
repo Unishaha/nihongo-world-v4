@@ -4,6 +4,7 @@ import rateLimit from "express-rate-limit";
 import dotenv from "dotenv";
 import OpenAI from "openai";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 dotenv.config();
@@ -54,6 +55,66 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+
+// Public dictionary data is downloaded and cached by the server. No user upload or API key is needed.
+let dictionaryCache = null;
+let dictionaryLoadPromise = null;
+function decodeXML(value = "") {
+  return value.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+function tagValues(block, tag) {
+  return [...block.matchAll(new RegExp(`<${tag}\b[^>]*>([\s\S]*?)<\/${tag}>`, "g"))].map(m => decodeXML(m[1].replace(/<[^>]+>/g, "").trim())).filter(Boolean);
+}
+async function loadDictionary() {
+  if (dictionaryCache) return dictionaryCache;
+  if (dictionaryLoadPromise) return dictionaryLoadPromise;
+  dictionaryLoadPromise = (async () => {
+    const urls = ["https://www.edrdg.org/pub/Nihongo/JMdict_e.gz", "https://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz"];
+    let xml = "", lastError;
+    for (const url of urls) {
+      try {
+        const response = await fetch(url, { headers: { "User-Agent": "NihongoWorld/5.1 dictionary client" }, signal: AbortSignal.timeout(45000) });
+        if (!response.ok) throw new Error(`Dictionary source returned ${response.status}`);
+        let bytes = Buffer.from(await response.arrayBuffer());
+        if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = gunzipSync(bytes);
+        xml = bytes.toString("utf8");
+        if (!xml.includes("<entry")) throw new Error("Dictionary source format was not recognized");
+        break;
+      } catch (error) { lastError = error; }
+    }
+    if (!xml) throw lastError || new Error("Dictionary source unavailable");
+    const entries = [];
+    const entryPattern = /<entry\b[^>]*>([\s\S]*?)<\/entry>/g;
+    let match;
+    while ((match = entryPattern.exec(xml)) && entries.length < 12000) {
+      const block = match[1];
+      const written = tagValues(block, "keb")[0];
+      const reading = tagValues(block, "reb")[0];
+      const glosses = tagValues(block, "gloss");
+      const jp = written || reading;
+      if (!jp || !glosses.length) continue;
+      entries.push({ jp, reading: reading || "", romaji: "", english: glosses.slice(0, 4).join("; "), meaning: "", level: "Unclassified", topic: "Unclassified", source: "JMdict / EDRDG" });
+    }
+    if (entries.length < 10000) throw new Error(`Only ${entries.length} entries could be loaded; at least 10,000 are required.`);
+    dictionaryCache = entries;
+    console.log(`Loaded ${entries.length} JMdict entries into memory.`);
+    return dictionaryCache;
+  })().finally(() => { dictionaryLoadPromise = null; });
+  return dictionaryLoadPromise;
+}
+app.get("/api/dictionary", async (_req, res) => {
+  try {
+    const entries = await loadDictionary();
+    res.set("Cache-Control", "public, max-age=3600");
+    res.json({ ok: true, count: entries.length, source: "JMdict / EDRDG", words: entries });
+  } catch (error) {
+    console.error("Dictionary load error:", error?.message || error);
+    res.status(503).json({ ok: false, error: "The online Japanese dictionary could not be reached right now. The built-in starter vocabulary is still available." });
+  }
+});
+
 app.post("/api/tutor", tutorLimiter, async (req, res) => {
   const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
   const history = Array.isArray(req.body?.history) ? req.body.history : [];
@@ -64,7 +125,19 @@ app.post("/api/tutor", tutorLimiter, async (req, res) => {
   }
 
   if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === "add_private_key_here") {
-    return res.status(503).json({ error: "The AI tutor is not connected yet. A parent or guardian must configure the private API key on the server." });
+    const basics = {
+      "こんにちは": "こんにちは！ (konnichiwa) को अर्थ नमस्कार / शुभ दिउँसो हो। यसलाई दिउँसोको सामान्य अभिवादनका रूपमा प्रयोग गरिन्छ। अब तपाईंको पालो: おはようございます को अर्थ के हो?",
+      "ありがとう": "ありがとう (arigatou) को अर्थ धन्यवाद हो। अझ विनम्र रूपमा ありがとうございます (arigatou gozaimasu) भन्न सकिन्छ।",
+      "おはよう": "おはよう (ohayou) को अर्थ शुभ प्रभात हो। विनम्र रूपमा おはようございます (ohayou gozaimasu) प्रयोग गर्नुहोस्।",
+      "こんばんは": "こんばんは (konbanwa) को अर्थ शुभ साँझ हो। साँझ भेट्दा प्रयोग गरिन्छ।",
+      "すみません": "すみません (sumimasen) को अर्थ माफ गर्नुहोस् / excuse me हो। कसैको ध्यान खिच्न वा क्षमा माग्न प्रयोग गर्न सकिन्छ।",
+      "水": "水 (みず / mizu) को अर्थ पानी हो। उदाहरण: 水をください (mizu o kudasai) = कृपया पानी दिनुहोस्।",
+      "猫": "猫 (ねこ / neko) को अर्थ बिरालो हो। उदाहरण: 猫がいます (neko ga imasu) = बिरालो छ।",
+      "犬": "犬 (いぬ / inu) को अर्थ कुकुर हो। उदाहरण: 犬がいます (inu ga imasu) = कुकुर छ।"
+    };
+    const found = Object.entries(basics).find(([key]) => message.includes(key));
+    const reply = found ? found[1] : "こんにちは！ म Hana को offline practice mode हुँ। अहिले म सामान्य अभिवादन र केही आधारभूत शब्दमा मद्दत गर्न सक्छु। उदाहरणका लागि こんにちは, ありがとう, 水, 猫 वा 犬 लेखेर अभ्यास गर्नुहोस्। पूर्ण AI संवादका लागि server मा निजी API key अभिभावक/अभिभाविकाले सुरक्षित रूपमा सेटअप गर्नुपर्छ।";
+    return res.json({ reply, mode: "offline" });
   }
 
   try {

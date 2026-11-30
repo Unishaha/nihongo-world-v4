@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d1d">
-  <meta name="description" content="Nihongo World — learn Japanese with Nepali explanations, lessons, voice practice and an AI tutor.">
-  <title>Nihongo World — Learn Japanese</title>
+  <meta name="description" content="Nihongo World V5 — Japanese vocabulary by JLPT level, Nepali meanings, lessons, voice practice and an AI tutor.">
+  <title>Nihongo World V5 — Learn Japanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -87,9 +87,14 @@
     </section>
 
     <section class="page" id="page-dictionary">
-      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL WORD COLLECTION</div><h1>Word bank.</h1><p>Search Japanese words, romaji readings and Nepali meanings.</p></div>
-      <div class="search-wrap"><span>⌕</span><input id="wordSearch" placeholder="Search Japanese, romaji or Nepali…"><span id="wordTotal" class="muted"></span></div>
-      <div class="word-table-wrap panel"><table><thead><tr><th>JAPANESE</th><th>ROMAJI</th><th>NEPALI MEANING</th><th></th></tr></thead><tbody id="wordRows"></tbody></table></div>
+      <div class="page-heading"><div class="eyebrow">EXPANDABLE JAPANESE VOCABULARY LIBRARY</div><h1>Japanese word universe.</h1><p>Browse vocabulary by JLPT level, topic, Japanese script, romaji, English and Nepali meaning.</p></div>
+      <div class="dictionary-stats"><div class="panel"><b id="dictionaryCount">Loading…</b><small>DICTIONARY ENTRIES</small></div><div class="panel"><b>5</b><small>JLPT LEVELS</small></div><div class="panel"><b>नेपाली</b><small>MEANINGS INCLUDED</small></div></div>
+      <p id="dictionarySourceStatus" class="dictionary-note" aria-live="polite">Loading the online Japanese dictionary…</p>
+      <div class="dictionary-controls panel"><div class="search-wrap"><span>⌕</span><input id="wordSearch" placeholder="Search Japanese, romaji, English or Nepali…"><span id="wordTotal" class="muted"></span></div><label>JLPT level<select id="wordLevel"><option value="all">All levels</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option><option value="Unclassified">Unclassified</option></select></label><label>Topic<select id="wordTopic"><option value="all">All topics</option><option>Daily life</option><option>People</option><option>Food</option><option>Travel</option><option>Nature</option><option>School & work</option><option>Feelings</option><option>Society</option><option>Abstract</option><option>Business</option><option>Unclassified</option></select></label></div>
+      <div class="dictionary-tools panel" style="display:none"><div><b>Grow your dictionary</b><small>Import a JSON or CSV vocabulary pack. Your additions are saved in this browser.</small></div><label class="btn secondary import-label" for="dictionaryImport">＋ Import vocabulary<input id="dictionaryImport" type="file" accept=".json,.csv,application/json,text/csv" hidden></label><button class="btn ghost" id="downloadWordTemplate">Download CSV template</button><button class="btn ghost" id="resetImportedWords">Remove imported words</button></div>
+      <div class="word-table-wrap panel"><table><thead><tr><th>JAPANESE</th><th>READING / ROMAJI</th><th>ENGLISH</th><th>NEPALI MEANING</th><th>LEVEL</th><th></th></tr></thead><tbody id="wordRows"></tbody></table></div>
+      <div class="dictionary-pagination"><span id="dictionaryPageInfo">Showing first 100</span><div><button class="btn ghost" id="wordPrev" disabled>← Previous</button><button class="btn secondary" id="wordNext">Next →</button></div></div>
+      <p class="dictionary-note">Online dictionary source: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict / EDRDG</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. This project is not endorsed by EDRDG. English glosses are source-derived. Romaji, Nepali translations and JLPT labels are not fabricated when the source does not provide them.</p>
     </section>
 
     <section class="page" id="page-jlpt">

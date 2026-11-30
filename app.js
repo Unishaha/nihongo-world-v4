@@ -25,7 +25,28 @@ const words = [
 ["一","ichi","एक"],["二","ni","दुई"],["三","san","तीन"],["四","yon","चार"],["五","go","पाँच"],["六","roku","छ"],["七","nana","सात"],["八","hachi","आठ"],["九","kyuu","नौ"],["十","juu","दश"],
 ["山","yama","पहाड"],["川","kawa","नदी"],["海","umi","समुद्र"],["空","sora","आकाश"],["雨","ame","वर्षा"],["雪","yuki","हिउँ"],["花","hana","फूल"],["木","ki","रुख"],["猫","neko","बिरालो"],["犬","inu","कुकुर"],
 ["目","me","आँखा"],["耳","mimi","कान"],["口","kuchi","मुख"],["手","te","हात"],["足","ashi","खुट्टा"],["頭","atama","टाउको"],["百","hyaku","एक सय"],["千","sen","एक हजार"],["円","en","येन"],["少し","sukoshi","अलिकति"]
-].map(([jp,romaji,meaning])=>({jp,romaji,meaning}));
+
+].map(([jp,romaji,meaning])=>({jp,romaji,meaning,english:"",level:"N5",topic:"Daily life"}));
+
+// Curated starter vocabulary packs. Meanings are concise study glosses; context can change translations.
+const extraWords = [
+// N5
+["あります","arimasu","छ / रहेको छ","there is (inanimate)","N5","Daily life"],["います","imasu","छन् / रहेको छ (जीवित)","there is (living)","N5","Daily life"],["行きます","ikimasu","जानुहुन्छ","to go","N5","Travel"],["帰ります","kaerimasu","फर्कनु","to return home","N5","Travel"],["休みます","yasumimasu","आराम गर्नु / बिदा लिनु","to rest","N5","Daily life"],["勉強","benkyou","अध्ययन","study","N5","School & work"],["仕事","shigoto","काम","work / job","N5","School & work"],["会社員","kaishain","कम्पनी कर्मचारी","company employee","N5","School & work"],["先生","sensei","शिक्षक","teacher","N5","People"],["学生","gakusei","विद्यार्थी","student","N5","People"],["駅","eki","रेलवे स्टेशन","station","N5","Travel"],["右","migi","दायाँ","right","N5","Daily life"],["左","hidari","बायाँ","left","N5","Daily life"],["前","mae","अगाडि / पहिले","front / before","N5","Daily life"],["後ろ","ushiro","पछाडि","behind","N5","Daily life"],["上","ue","माथि","above","N5","Daily life"],["下","shita","तल","below","N5","Daily life"],["好き","suki","मन पर्ने","liked / favorite","N5","Feelings"],["嫌い","kirai","मन नपर्ने","disliked","N5","Feelings"],["忙しい","isogashii","व्यस्त","busy","N5","Daily life"],
+// N4
+["経験","keiken","अनुभव","experience","N4","Daily life"],["必要","hitsuyou","आवश्यकता / आवश्यक","necessary","N4","Abstract"],["予定","yotei","योजना / तालिका","plan / schedule","N4","Daily life"],["準備","junbi","तयारी","preparation","N4","Daily life"],["説明","setsumei","व्याख्या","explanation","N4","School & work"],["連絡","renraku","सम्पर्क / खबर","contact","N4","Society"],["約束","yakusoku","वाचा / भेट्ने सहमति","promise / appointment","N4","People"],["心配","shinpai","चिन्ता","worry","N4","Feelings"],["安心","anshin","ढुक्क / राहत","relief","N4","Feelings"],["運転","unten","सवारी चलाउने काम","driving","N4","Travel"],["旅行","ryokou","यात्रा","travel","N4","Travel"],["予約","yoyaku","आरक्षण / बुकिङ","reservation","N4","Travel"],["故障","koshou","बिग्रिनु / खराबी","breakdown","N4","Daily life"],["届ける","todokeru","पुर्‍याउनु","to deliver","N4","Daily life"],["比べる","kuraberu","तुलना गर्नु","to compare","N4","Abstract"],["決める","kimeru","निर्णय गर्नु","to decide","N4","Abstract"],["続ける","tsuzukeru","जारी राख्नु","to continue","N4","Daily life"],["間に合う","maniau","समयमै पुग्नु","to be on time","N4","Daily life"],["特別","tokubetsu","विशेष","special","N4","Abstract"],["残念","zannen","दुर्भाग्यपूर्ण / खेदजनक","regrettable","N4","Feelings"],["便利","benri","सुविधाजनक","convenient","N4","Daily life"],["不便","fuben","असुविधाजनक","inconvenient","N4","Daily life"],["安全","anzen","सुरक्षित","safety / safe","N4","Daily life"],["危険","kiken","खतरा","danger","N4","Daily life"],["場合","baai","अवस्था / परिस्थिति","case / situation","N4","Abstract"],
+// N3
+["影響","eikyou","प्रभाव","influence","N3","Society"],["状況","joukyou","अवस्था / परिस्थिति","situation","N3","Abstract"],["原因","genin","कारण","cause","N3","Abstract"],["結果","kekka","परिणाम","result","N3","Abstract"],["目的","mokuteki","उद्देश्य","purpose","N3","Abstract"],["関係","kankei","सम्बन्ध","relationship","N3","People"],["社会","shakai","समाज","society","N3","Society"],["文化","bunka","संस्कृति","culture","N3","Society"],["環境","kankyou","वातावरण","environment","N3","Nature"],["自然","shizen","प्रकृति","nature","N3","Nature"],["意見","iken","विचार / राय","opinion","N3","Society"],["賛成","sansei","सहमति","agreement","N3","Society"],["反対","hantai","विरोध","opposition","N3","Society"],["確認","kakunin","पुष्टि","confirmation","N3","School & work"],["比較","hikaku","तुलना","comparison","N3","Abstract"],["増加","zouka","वृद्धि","increase","N3","Abstract"],["減少","genshou","कमी","decrease","N3","Abstract"],["失敗","shippai","असफलता","failure","N3","Feelings"],["成功","seikou","सफलता","success","N3","Feelings"],["機会","kikai","अवसर","opportunity","N3","Abstract"],
+// N2
+["責任","sekinin","जिम्मेवारी","responsibility","N2","Society"],["制度","seido","प्रणाली","system","N2","Society"],["傾向","keikou","प्रवृत्ति","tendency","N2","Abstract"],["課題","kadai","कार्य / चुनौती","task / issue","N2","School & work"],["対策","taisaku","उपाय / प्रतिकार","countermeasure","N2","Abstract"],["効果","kouka","प्रभावकारिता","effect","N2","Abstract"],["評価","hyouka","मूल्याङ्कन","evaluation","N2","School & work"],["判断","handan","निर्णय / आकलन","judgment","N2","Abstract"],["主張","shuchou","दाबी / धारणा","claim / assertion","N2","Society"],["批判","hihan","आलोचना","criticism","N2","Society"],["提案","teian","प्रस्ताव","proposal","N2","School & work"],["実施","jisshi","कार्यान्वयन","implementation","N2","School & work"],["維持","iji","कायम राख्नु","maintenance","N2","Abstract"],["解決","kaiketsu","समाधान","solution","N2","Abstract"],["資源","shigen","स्रोत / साधन","resources","N2","Nature"],["経済","keizai","अर्थतन्त्र","economy","N2","Society"],["雇用","koyou","रोजगारी","employment","N2","Business"],["技術","gijutsu","प्रविधि / सीप","technology / skill","N2","School & work"],["傾向","keikou","प्रवृत्ति","trend","N2","Abstract"],
+// N1
+["曖昧","aimai","अस्पष्ट / दोधार","ambiguous","N1","Abstract"],["顕著","kencho","स्पष्ट रूपमा देखिने","remarkable","N1","Abstract"],["促進","sokushin","प्रवर्द्धन","promotion","N1","Business"],["妥協","dakyou","सम्झौता / झुकाव","compromise","N1","People"],["懸念","kenen","चिन्ता / आशङ्का","concern","N1","Feelings"],["見解","kenkai","दृष्टिकोण","viewpoint","N1","Society"],["概念","gainen","अवधारणा","concept","N1","Abstract"],["矛盾","mujun","विरोधाभास","contradiction","N1","Abstract"],["根拠","konkyo","आधार / प्रमाण","basis / evidence","N1","Abstract"],["趣旨","shushi","मुख्य आशय","gist / purpose","N1","Abstract"],["措置","sochi","कदम / व्यवस्था","measure","N1","Society"],["遂行","suikou","सम्पादन / पूरा गर्नु","execution","N1","Business"],["把握"," haaku","बुझाइ / पकड","grasp / understanding","N1","Abstract"],["介入","kainyuu","हस्तक्षेप","intervention","N1","Society"],["排除","haijo","हटाउनु / बहिष्कार","exclusion","N1","Society"],["緩和","kanwa","न्यूनीकरण / सहज बनाउनु","easing / mitigation","N1","Society"],["徹底","tettei","पूर्ण / कठोर रूपमा","thoroughness","N1","Abstract"],["遂げる","togeru","पूरा गर्नु / हासिल गर्नु","to accomplish","N1","Abstract"],["携わる","tazusawaru","संलग्न हुनु","to be involved in","N1","Business"],["著しい","ichijirushii","उल्लेखनीय","remarkable / significant","N1","Abstract"]
+].map(([jp,romaji,meaning,english,level,topic])=>({jp,romaji:romaji.trim(),meaning,english,level,topic}));
+
+const seenWords = new Set(words.map(w=>w.jp));
+for (const word of extraWords) if (!seenWords.has(word.jp)) { words.push(word); seenWords.add(word.jp); }
+const englishGloss = {"こんにちは":"hello","おはようございます":"good morning","こんばんは":"good evening","ありがとう":"thank you","すみません":"excuse me / sorry","はい":"yes","いいえ":"no","お願いします":"please","さようなら":"goodbye","元気":"well / healthy","私":"I / me","あなた":"you","名前":"name","学生":"student","先生":"teacher","友達":"friend","家族":"family","人":"person","子供":"child","日本":"Japan","水":"water","お茶":"tea","ご飯":"rice / meal","パン":"bread","魚":"fish","肉":"meat","野菜":"vegetables","果物":"fruit","りんご":"apple","牛乳":"milk","本":"book","学校":"school","家":"house / home","駅":"station","車":"car","電車":"train","店":"shop","病院":"hospital","会社":"company","部屋":"room","今日":"today","明日":"tomorrow","昨日":"yesterday","朝":"morning","昼":"noon / daytime","夜":"night","今":"now","時間":"time","毎日":"every day","週末":"weekend","大きい":"big","小さい":"small","新しい":"new","古い":"old","高い":"expensive / tall","安い":"cheap","暑い":"hot weather","寒い":"cold weather","楽しい":"fun","難しい":"difficult","食べる":"to eat","飲む":"to drink","見る":"to see","聞く":"to hear / ask","読む":"to read","書く":"to write","話す":"to speak","行く":"to go","来る":"to come","買う":"to buy","山":"mountain","川":"river","海":"sea","空":"sky","雨":"rain","雪":"snow","花":"flower","木":"tree","猫":"cat","犬":"dog","目":"eye","耳":"ear","口":"mouth","手":"hand","足":"foot / leg","頭":"head","百":"hundred","千":"thousand","円":"yen","少し":"a little"};
+for (const w of words) if (!w.english) w.english=englishGloss[w.jp]||"Japanese vocabulary";
+
 
 const paths = [
  {level:"N5",name:"Beginner foundations",xp:0,desc:"Basic grammar, greetings, kana, everyday vocabulary and simple sentences.",topics:["Hiragana basics","Katakana basics","Greetings & introductions","Numbers, dates & time","Particles は・の・を","Adjectives & basic verbs","Everyday vocabulary","Simple reading practice"]},
@@ -41,9 +62,10 @@ const kana = {
  kanji:[["一","ichi · one"],["二","ni · two"],["三","san · three"],["人","hito · person"],["口","kuchi · mouth"],["日","hi · sun/day"],["月","tsuki · moon"],["山","yama · mountain"],["川","kawa · river"],["木","ki · tree"],["水","mizu · water"],["火","hi · fire"],["大","oo · big"],["小","chii · small"],["中","naka · middle"]]
 };
 
-const STORAGE = "nihongo-world-v4";
+const STORAGE = "nihongo-world-v5";
+const OLD_STORAGE = "nihongo-world-v4";
 let state = {xp:0,streak:0,completed:[],reviewed:0,minutes:0,writingSessions:0,jlptDone:[],practiceQueue:[]};
-try { state = {...state,...JSON.parse(localStorage.getItem(STORAGE)||"{}")}; } catch {}
+try { state = {...state,...JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem(OLD_STORAGE)||"{}")}; } catch {}
 let activeLesson = null, quizIndex = 0, quizScore = 0, flashIndex = 0, flashRevealed = false, chatHistory = [], currentFilter = "all";
 function save(){localStorage.setItem(STORAGE,JSON.stringify(state));updateStats();}
 function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300);}
@@ -64,7 +86,7 @@ function go(page){
  $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page || (page==="lesson"&&b.dataset.page==="lessons")));
  $("#pageCrumb").textContent=pageNames[page]||page;
  $("#sidebar").classList.remove("open");
- if(page==="home")updateStats();if(page==="lessons")renderLessons();if(page==="dictionary")renderWords();if(page==="jlpt")renderJLPT();if(page==="writing")initWriting();
+ if(page==="home")updateStats();if(page==="lessons")renderLessons();if(page==="practice"){flashDeck=allDictionaryWords();flashIndex=0;renderFlash();}if(page==="dictionary"){renderWords();loadOnlineDictionary();}if(page==="jlpt")renderJLPT();if(page==="writing")initWriting();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("[data-page]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();go(b.dataset.page);}));
@@ -101,24 +123,69 @@ function renderQuiz(){
 }
 
 let flashDeck=[...words], flashKnown=new Set();
+let onlineDictionaryWords=[];
+let onlineDictionaryStatus="not-loaded";
+let onlineDictionaryPromise=null;
 function renderFlash(){
  if(!flashDeck.length){$("#flashFront").textContent="おめでとう！";$("#flashHint").textContent="You reviewed all cards.";$("#flashBack").classList.add("hidden");return;}
- const w=flashDeck[flashIndex%flashDeck.length];$("#flashPosition").textContent=`CARD ${flashIndex+1}`;$("#flashCount").textContent=`${flashDeck.length} words`;$("#flashFront").textContent=w.jp;$("#flashHint").textContent="Tap the card to reveal meaning";$("#flashBack").classList.add("hidden");$("#flashBack").innerHTML=`<b>${w.romaji}</b><span>${w.meaning}</span>`;flashRevealed=false;
+ const w=flashDeck[flashIndex%flashDeck.length];$("#flashPosition").textContent=`CARD ${flashIndex+1}`;$("#flashCount").textContent=`${flashDeck.length} words`;$("#flashFront").textContent=w.jp;$("#flashHint").textContent="Tap the card to reveal meaning";$("#flashBack").classList.add("hidden");$("#flashBack").innerHTML=`<b>${w.romaji||w.reading||"Reading not supplied"}</b><span>${w.meaning||w.english||"Nepali meaning not supplied"}</span>`;flashRevealed=false;
 }
 $("#flashCard").onclick=()=>{flashRevealed=!flashRevealed;$("#flashBack").classList.toggle("hidden",!flashRevealed);$("#flashHint").textContent=flashRevealed?"Remember the reading and meaning":"Tap to reveal meaning";};
 $("#flashSpeak").onclick=()=>speak(flashDeck[flashIndex%flashDeck.length]?.jp||"");
 $("#flashKnown").onclick=()=>{if(!flashDeck.length)return;state.reviewed++;flashIndex++;addXP(2,1);renderFlash();};
 $("#flashAgain").onclick=()=>{if(!flashDeck.length)return;const w=flashDeck.splice(flashIndex%flashDeck.length,1)[0];flashDeck.push(w);$("#flashFeedback").textContent="Added to the end for another review.";renderFlash();};
 
+const DICT_DB_NAME="NihongoWorldDictionary", DICT_STORE="packs";
+let importedWords=[];
+function openDictionaryDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DICT_DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DICT_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function readImportedWords(){try{const db=await openDictionaryDB();const value=await new Promise((resolve,reject)=>{const req=db.transaction(DICT_STORE,"readonly").objectStore(DICT_STORE).get("words");req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});db.close();return Array.isArray(value)?value:[];}catch{return [];}}
+async function saveImportedWords(value){const db=await openDictionaryDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DICT_STORE,"readwrite");tx.objectStore(DICT_STORE).put(value,"words");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
+const dictionaryReady=readImportedWords().then(value=>{importedWords=value;}).catch(()=>{importedWords=[];});
+let dictionaryPage=0;
+const WORDS_PER_PAGE=100;
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const allDictionaryWords=()=>{const merged=new Map();[...words,...onlineDictionaryWords,...importedWords].forEach(w=>{if(w&&w.jp)merged.set(w.jp,w)});return [...merged.values()];};
+async function loadOnlineDictionary(){if(onlineDictionaryPromise)return onlineDictionaryPromise;onlineDictionaryStatus="loading";updateDictionaryStatus();onlineDictionaryPromise=(async()=>{try{const response=await fetch("/api/dictionary");const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||"Dictionary unavailable");onlineDictionaryWords=Array.isArray(data.words)?data.words:[];onlineDictionaryStatus="ready";dictionaryPage=0;renderWords();if(flashDeck.length)flashDeck=allDictionaryWords();}catch(error){onlineDictionaryStatus="offline";console.warn(error);updateDictionaryStatus();}finally{onlineDictionaryPromise=null;}})();return onlineDictionaryPromise;}
+function updateDictionaryStatus(){const el=$("#dictionarySourceStatus");if(!el)return;el.textContent=onlineDictionaryStatus==="loading"?"Loading 12,000+ real dictionary entries from JMdict…":onlineDictionaryStatus==="ready"?`${onlineDictionaryWords.length.toLocaleString()} online dictionary entries loaded · JMdict / EDRDG`:"Online dictionary is temporarily unavailable; starter words remain available.";}
 function renderWords(){
- const query=($("#wordSearch").value||"").trim().toLowerCase();
- const filtered=words.filter(w=>[w.jp,w.romaji,w.meaning].some(v=>v.toLowerCase().includes(query)));
- $("#wordTotal").textContent=`${filtered.length} words`;
- $("#wordRows").innerHTML=filtered.map(w=>`<tr><td>${w.jp}</td><td>${w.romaji}</td><td>${w.meaning}</td><td><button class="table-speak" data-word="${w.jp}">🔊</button></td></tr>`).join("")||`<tr><td colspan="4">No matching words found.</td></tr>`;
+ const query=( $("#wordSearch").value||"").trim().toLocaleLowerCase();
+ const level=$("#wordLevel").value, topic=$("#wordTopic").value;
+ const all=allDictionaryWords();
+ const filtered=all.filter(w=>(level==="all"||w.level===level)&&(topic==="all"||w.topic===topic)&&[w.jp,w.romaji,w.meaning,w.english,w.level,w.topic].some(v=>(v||"").toLocaleLowerCase().includes(query)));
+ const pages=Math.max(1,Math.ceil(filtered.length/WORDS_PER_PAGE)); dictionaryPage=Math.min(dictionaryPage,pages-1);
+ const shown=filtered.slice(dictionaryPage*WORDS_PER_PAGE,(dictionaryPage+1)*WORDS_PER_PAGE);
+ $("#wordTotal").textContent=`${filtered.length.toLocaleString()} matches`;
+ $("#dictionaryCount").textContent=all.length.toLocaleString();
+ $("#wordRows").innerHTML=shown.map(w=>`<tr><td>${escapeHTML(w.jp)}</td><td>${escapeHTML(w.romaji||w.reading||"—")}</td><td>${escapeHTML(w.english||"—")}</td><td>${escapeHTML(w.meaning||"अर्थ थपिएको छैन")}</td><td><span class="level-tag ${(w.level||"Unclassified").toLowerCase()}">${escapeHTML(w.level||"Unclassified")}</span></td><td><button class="table-speak" data-word="${escapeHTML(w.jp)}" aria-label="Hear ${escapeHTML(w.jp)}">🔊</button></td></tr>`).join("")||`<tr><td colspan="6">No matching words found. Try another search or level.</td></tr>`;
  $$("[data-word]").forEach(b=>b.onclick=()=>speak(b.dataset.word));
+ $("#dictionaryPageInfo").textContent=filtered.length?`Showing ${dictionaryPage*WORDS_PER_PAGE+1}–${Math.min((dictionaryPage+1)*WORDS_PER_PAGE,filtered.length)} of ${filtered.length.toLocaleString()}`:"No entries";
+ $("#wordPrev").disabled=dictionaryPage===0; $("#wordNext").disabled=dictionaryPage>=pages-1;
 }
-$("#wordSearch").addEventListener("input",renderWords);
-
+$("#wordSearch").addEventListener("input",()=>{dictionaryPage=0;renderWords()});
+$("#wordLevel").addEventListener("change",()=>{dictionaryPage=0;renderWords()});
+$("#wordTopic").addEventListener("change",()=>{dictionaryPage=0;renderWords()});
+$("#wordPrev").addEventListener("click",()=>{dictionaryPage=Math.max(0,dictionaryPage-1);renderWords()});
+$("#wordNext").addEventListener("click",()=>{dictionaryPage++;renderWords()});
+function parseCSV(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=""}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}else cell+=c;}
+ row.push(cell);if(row.some(x=>x.trim()))rows.push(row);
+ const headers=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||""])));
+}
+function normalizeImported(row){return {jp:String(row.jp||row.japanese||row.word||"").trim(),romaji:String(row.romaji||row.reading||"").trim(),english:String(row.english||row.meaning_en||"").trim(),meaning:String(row.meaning||row.nepali||row.meaning_ne||"").trim(),level:["N5","N4","N3","N2","N1"].includes(row.level)?row.level:"Unclassified",topic:String(row.topic||"Unclassified").trim()||"Unclassified"};}
+$("#dictionaryImport").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{const raw=await file.text();let records;if(file.name.toLowerCase().endsWith(".json")){const parsed=JSON.parse(raw);records=Array.isArray(parsed)?parsed:(parsed.words||parsed.entries||[])}else records=parseCSV(raw);
+ if(!Array.isArray(records))throw new Error("File must contain a JSON array or CSV rows.");
+ const clean=records.map(normalizeImported).filter(w=>w.jp);
+ if(!clean.length)throw new Error("No Japanese entries found. Check the jp column.");
+ const merged=new Map([...importedWords,...clean].map(w=>[w.jp,w]));importedWords=[...merged.values()];
+ if(importedWords.length>100000)throw new Error("Import limit is 100,000 added entries.");
+ await saveImportedWords(importedWords);dictionaryPage=0;renderWords();toast(`Imported ${clean.length.toLocaleString()} entries`);
+ }catch(err){toast(err.message||"Could not import this file");}finally{e.target.value="";}
+});
+$("#downloadWordTemplate").addEventListener("click",()=>{const csv='jp,romaji,english,meaning,level,topic\n猫,neko,cat,बिरालो,N5,Animals\n';const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));a.download="nihongo-word-template.csv";a.click();URL.revokeObjectURL(a.href);});
+$("#resetImportedWords").addEventListener("click",async()=>{if(!confirm("Remove all vocabulary imported in this browser?"))return;importedWords=[];await saveImportedWords([]);dictionaryPage=0;renderWords();toast("Imported entries removed");});
 function renderJLPT(){
  $("#jlptGrid").innerHTML=paths.map(p=>{
  const done=p.topics.filter(t=>state.jlptDone.includes(p.level+":"+t)).length,locked=state.xp<p.xp;
@@ -146,7 +213,7 @@ $("#savePractice").onclick=()=>{if(!strokes.length){$("#writingMessage").textCon
 
 function addBubble(text,role){const d=document.createElement("div");d.className="bubble "+role;d.textContent=text;$("#chatMessages").appendChild(d);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;}
 function setAIStatus(text){$("#aiStatus").textContent=text;}
-async function checkAI(){try{const r=await fetch("/api/health");const d=await r.json();setAIStatus(d.aiConfigured?"AI connected":"AI setup needed");}catch{setAIStatus("Start the app server to connect");}}
+async function checkAI(){try{const r=await fetch("/api/health");const d=await r.json();setAIStatus(d.aiConfigured?"AI connected":"Offline tutor ready");}catch{setAIStatus("Start the app server to connect");}}
 async function sendTutor(text){
  const message=(text||$("#chatInput").value).trim();if(!message)return;
  if(message.length>1800){toast("Please keep your message under 1,800 characters.");return;}
@@ -156,7 +223,7 @@ async function sendTutor(text){
  try{
   const response=await fetch("/api/tutor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:chatHistory.slice(-8,-1),level:$("#tutorLevel").value})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"Tutor connection error");
-  pending.remove();addBubble(data.reply,"bot");chatHistory.push({role:"assistant",content:data.reply});setAIStatus("Connected · ready to practise");
+  pending.remove();addBubble(data.reply,"bot");chatHistory.push({role:"assistant",content:data.reply});setAIStatus(data.mode==="offline"?"Offline tutor · basic practice":"AI connected · ready to practise");
   if($("#autoSpeak").checked)speak(data.reply.replace(/[\u{1F300}-\u{1FAFF}]/gu,"").slice(0,850));
  }catch(err){pending.remove();addBubble("Hana is not connected yet: "+err.message,"bot");setAIStatus("Connection needs setup");}
  finally{$("#sendBtn").disabled=false;$("#chatInput").focus();}
@@ -168,7 +235,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
 if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang="ja-JP";recognition.interimResults=false;recognition.onstart=()=>toast("Listening… 日本語で話してください。");recognition.onresult=e=>sendTutor(e.results[0][0].transcript);recognition.onerror=()=>toast("Microphone unavailable. Check browser permission.");}
 $("#micBtn").onclick=()=>{if(!recognition){toast("Voice input works best in Chrome or Edge.");return;}try{recognition.start();}catch{recognition.stop();}};
 
-function init(){
- updateStats();renderNextLesson();renderLessons();renderFlash();renderWords();renderJLPT();setupCanvas();initWriting();checkAI();
+async function init(){
+ await dictionaryReady;updateStats();renderNextLesson();renderLessons();renderFlash();renderWords();renderJLPT();setupCanvas();initWriting();checkAI();loadOnlineDictionary();
 }
 init();
