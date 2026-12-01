@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d1d">
-  <meta name="description" content="Nihongo World V5 — Japanese vocabulary by JLPT level, Nepali meanings, lessons, voice practice and an AI tutor.">
-  <title>Nihongo World V5 — Learn Japanese</title>
+  <meta name="description" content="Nihongo World Hana Ultimate — Japanese academy and Gemini-powered AI workspace.">
+  <title>Nihongo World Hana Ultimate — Learn Japanese with Hana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     <div class="side-label">LEARN</div>
     <nav class="nav">
       <button class="nav-btn active" data-page="home"><span>⌂</span> Overview</button>
-      <button class="nav-btn" data-page="lessons"><span>学</span> Lessons</button>
+      <button class="nav-btn" data-page="lessons"><span>学</span> Japanese Academy</button>
       <button class="nav-btn" data-page="tutor"><span>✧</span> AI Tutor <i class="live-dot"></i></button>
       <button class="nav-btn" data-page="practice"><span>▤</span> Flashcards</button>
       <button class="nav-btn" data-page="dictionary"><span>辞</span> Word bank</button>
@@ -68,16 +68,19 @@
     </section>
 
     <section class="page" id="page-tutor">
-      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL LANGUAGE PARTNER</div><h1>Talk with Hana.</h1><p>Ask questions, practise a conversation, or get your Japanese corrected in Nepali.</p></div>
+      <div class="page-heading hana-heading"><div><div class="eyebrow">HANA AI · ULTIMATE WORKSPACE</div><h1>Your AI workspace.</h1><p>Ask anything, learn Japanese, share a picture or PDF, or search the live web.</p></div><button class="btn ghost" id="newChatBtn">＋ New chat</button></div>
       <div class="tutor-layout">
         <section class="panel tutor-chat">
-          <div class="chat-top"><div class="hana-avatar"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div></div><div><b>Hana · AI Japanese tutor</b><small><span class="live-dot"></span> <span id="aiStatus">Checking connection…</span></small></div><span class="level-select-wrap">Level <select id="tutorLevel"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></span></div>
+          <div class="chat-top"><div class="hana-avatar"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div></div><div class="chat-identity"><b>Hana · AI assistant</b><small><span class="live-dot"></span> <span id="aiStatus">Checking connection…</span></small></div><span class="level-select-wrap">JLPT <select id="tutorLevel"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></span></div>
           <div class="chat-messages" id="chatMessages"><div class="bubble bot"><b>ハナ</b><p>こんにちは！ म हाना हुँ। आज के सिक्न चाहनुहुन्छ? म तपाईंलाई जापानी भाषा नेपालीमा बुझाउन सक्छु।</p><small>Try: “Explain は and が” or “Let's practise ordering food.”</small></div></div>
           <div class="suggestions"><button data-prompt="Teach me five useful Japanese greetings.">Greetings</button><button data-prompt="Explain the difference between は and が with simple examples.">は vs が</button><button data-prompt="Let's role-play ordering food at a Japanese restaurant.">Food role-play</button><button data-prompt="Correct this Japanese sentence: 私は学生です">Correct my sentence</button></div>
-          <div class="chat-compose"><button class="icon-btn" id="micBtn" title="Speak in Japanese">🎙</button><input id="chatInput" maxlength="1800" placeholder="Ask Hana anything about Japanese…"><button class="send-btn" id="sendBtn" aria-label="Send message">➤</button></div>
-          <div class="chat-foot"><label><input type="checkbox" id="autoSpeak" checked> Read Hana's replies aloud</label><button id="clearChat" class="text-btn">Clear chat</button></div>
+          <div class="chat-tools"><label class="tool-chip" for="attachmentInput">＋ Attach image / PDF / text<input id="attachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,.txt,.md,.csv" hidden></label><button class="tool-chip" id="webSearchBtn" aria-pressed="false">◎ Live web search: Off</button><button class="tool-chip" id="voiceModeBtn" aria-pressed="false">◖ Voice mode</button></div>
+          <div id="attachmentPreview" class="attachment-preview hidden"></div>
+          <div class="chat-compose"><button class="icon-btn" id="micBtn" title="Speak to Hana">🎙</button><input id="chatInput" maxlength="6000" placeholder="Message Hana…"><button class="send-btn" id="sendBtn" aria-label="Send message">➤</button></div>
+          <div class="chat-foot"><label><input type="checkbox" id="autoSpeak" checked> Read Hana's replies aloud</label><div><button id="clearMemory" class="text-btn">Clear memory</button><button id="clearChat" class="text-btn">Clear chat</button></div></div>
+          <div class="memory-panel"><label for="hanaMemory"><b>Hana's memory</b> <small>Saved only in this browser</small></label><textarea id="hanaMemory" maxlength="1200" rows="2" placeholder="Optional notes Hana may use next time, e.g. explain grammar in Nepali and I'm studying N5."></textarea><button id="saveMemoryBtn" class="text-btn">Save memory notes</button></div>
         </section>
-        <aside class="tutor-side"><div class="panel hana-card"><div class="hana-scene"><div class="halo"></div><div class="hana-big">ハ</div><span class="spark sp1">✦</span><span class="spark sp2">✿</span></div><h2>Let's learn together!</h2><p>ゆっくりで大丈夫。 One step at a time.</p><div class="voice-note">🔊 Browser Japanese voice is used for speaking practice.</div></div><div class="panel tutor-tips"><b>Things Hana can help with</b><ul><li>Japanese grammar in Nepali</li><li>Vocabulary and pronunciation</li><li>Everyday conversation role-play</li><li>JLPT level explanations</li><li>Sentence correction</li></ul></div></aside>
+        <aside class="tutor-side"><div class="panel hana-card"><div class="hana-scene hana-hologram" id="hanaHologram" aria-label="Animated holographic Hana avatar"><div class="holo-ring ring-one"></div><div class="holo-ring ring-two"></div><div class="holo-platform"></div><div class="holo-person"><div class="holo-hair"></div><div class="holo-head"><span class="holo-eye eye-left"></span><span class="holo-eye eye-right"></span><span class="holo-mouth"></span></div><div class="holo-neck"></div><div class="holo-body"><span class="holo-collar"></span></div><div class="holo-arm arm-left"></div><div class="holo-arm arm-right"></div></div><span class="spark sp1">✦</span><span class="spark sp2">✿</span><span class="holo-caption">HANA · ONLINE</span></div><h2>Let's learn together!</h2><p>ゆっくりで大丈夫。 One step at a time.</p><div class="voice-note">Voice uses your browser's microphone and speech voices. Permission is required.</div></div><div class="panel tutor-tips"><b>Hana's tools</b><ul><li>General AI chat and explanations</li><li>Japanese lessons in Nepali</li><li>Image and PDF understanding</li><li>Google Search with source links</li><li>Browser voice conversation</li></ul><p class="memory-privacy">Chat history and memory notes stay in this browser. Uploaded files are sent to Gemini only when you send the message.</p></div></aside>
       </div>
     </section>
 
