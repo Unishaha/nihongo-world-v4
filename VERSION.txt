@@ -1,1 +1,3 @@
-Nihongo World Hana Ultimate v6.0.0
+Nihongo World Hana OpenRouter V7
+Backend provider: OpenRouter
+Default model: openrouter/free
